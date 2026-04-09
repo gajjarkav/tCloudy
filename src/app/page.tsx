@@ -1,128 +1,312 @@
+"use client";
+
 import Footer from "@/components/Footer";
 import Products from "@/components/Products";
 import Typewriter from "@/components/Typewriter";
 import IndustryTabs from "@/components/IndustryTabs";
 import WhatIsICloudy from "@/components/WhatIsICloudy";
 import Link from "next/link";
-import { Cloud, Shield, Zap, BarChart, CreditCard, Activity, Box, Globe, MousePointer2 } from "lucide-react";
-
-
+import { Zap, Shield, Globe, Activity } from "lucide-react";
+import { motion } from "framer-motion";
 
 const features = [
-  { title: "Edge Speed", icon: <Zap /> },
-  { title: "99.9% Up", icon: <Activity /> },
-  { title: "Global CDN", icon: <Globe /> },
-  { title: "Secure SDK", icon: <Shield /> },
+  { title: "Edge Speed", icon: <Zap size={32} />, desc: "Sub-100ms delivery globally" },
+  { title: "99.9% Uptime", icon: <Activity size={32} />, desc: "Enterprise-grade SLA" },
+  { title: "Global CDN", icon: <Globe size={32} />, desc: "150+ countries covered" },
+  { title: "Secure SDK", icon: <Shield size={32} />, desc: "End-to-end encrypted" },
 ];
 
 const pricing = [
-  { plan: "Starter", price: "$0", features: ["1,000 Messages", "Basic Support", "Standard Nodes"] },
-  { plan: "Business", price: "$49", features: ["Unlimited Messages", "24/7 Priority", "Dedicated Nodes"], popular: true },
-  { plan: "Enterprise", price: "Custom", features: ["Global Scale", "White-label", "Custom SLA"] },
+  { plan: "Starter", price: "$0", desc: "Perfect for testing", features: ["1,000 Messages/mo", "Basic Support", "Standard Nodes", "1 API Key"] },
+  { plan: "Business", price: "$49", desc: "For scaling teams", features: ["Unlimited Messages", "24/7 Priority Support", "Dedicated Nodes", "Advanced Analytics", "5 API Keys"], popular: true },
+  { plan: "Enterprise", price: "Custom", desc: "For large organizations", features: ["Global Scale", "White-label", "Custom SLA", "Unlimited API Keys"] },
 ];
+
+const tickerItems = [
+  "Cloud SMS", "Smart Care", "Data Bridge", "AI Chatbot", "Global CDN", "Bulk Messaging",
+  "Target SMS", "Cloud Messaging", "iCloudy Connect", "API Access", "NLU Core", "CRM Sync",
+];
+
+// Reusable animation variants
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, delay: i * 0.12, ease: "easeOut" as const },
+  }),
+};
+
+const scaleIn = {
+  hidden: { opacity: 0, scale: 0.88 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.55, delay: i * 0.1, ease: "backOut" as const },
+  }),
+};
 
 export default function Home() {
   return (
     <main>
-      {/* Hero Section */}
-      <section id="home" className="section-container" style={{ paddingTop: "10rem", position: "relative" }}>
+      {/* ── HERO ── */}
+      <section id="home" className="section-container" style={{ paddingTop: "10rem", position: "relative", background: "#ffffff", minHeight: "100vh" }}>
         <div className="hero-pattern" />
+        <div className="hero-glow" />
+        <div className="hero-glow-2" />
+
         <div className="grid-2" style={{ alignItems: "center", position: "relative", zIndex: 1 }}>
-          <div>
-            <h1 className="heading-xl" style={{ textAlign: "left", marginBottom: "1rem" }}>
-              Cloud Messaging<br/>
+          {/* Hero left — fade up on load */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", background: "rgba(232,32,48,0.08)", border: "1px solid rgba(232,32,48,0.2)", borderRadius: "9999px", padding: "0.3rem 1rem", marginBottom: "1.5rem" }}>
+              <span className="pulse-dot" />
+              <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "#e82030", letterSpacing: "0.06em" }}>AI-POWERED CLOUD MESSAGING</span>
+            </div>
+            <h1 className="heading-xl" style={{ textAlign: "left", marginBottom: "1.25rem", fontSize: "clamp(2.8rem, 6vw, 4.5rem)" }}>
+              Cloud Messaging
+              <br />
               <Typewriter />
             </h1>
-            <p className="text-muted" style={{ textAlign: "left", maxWidth: "100%", marginBottom: "2rem" }}>
-              Experience icloudy: the most aesthetically driven, high-performance toolkit for 
-              distributed teams and high-growth platforms.
+            <p style={{ color: "#4a5a8a", fontSize: "clamp(1rem, 2vw, 1.2rem)", maxWidth: "480px", marginBottom: "2.5rem", lineHeight: 1.75 }}>
+              Experience iCloudy: the most performance-driven, AI-powered toolkit for distributed teams and high-growth platforms.
             </p>
-            <div style={{ display: "flex", gap: "1rem" }}>
-              <button className="capsule-button">Get Started Now</button>
-              <button className="capsule-button" style={{ background: "transparent", color: "var(--foreground)", border: "1px solid var(--nav-border)" }}>Read Docs</button>
+            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+              <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="capsule-button" style={{ padding: "0.85rem 2rem", fontSize: "1rem", fontWeight: 700 }}>
+                Get Started Now →
+              </motion.button>
+              <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} style={{ background: "transparent", color: "#0a1f6e", border: "1.5px solid rgba(10,31,110,0.2)", padding: "0.85rem 2rem", borderRadius: "9999px", fontWeight: 600, cursor: "pointer", fontSize: "1rem", transition: "all 0.3s ease" }}>
+                Read Docs
+              </motion.button>
             </div>
-          </div>
-          <div style={{ position: "relative", width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-             <img 
-               src="/base.jpeg" 
-               alt="icloudy Interface" 
-               style={{ width: "100%", height: "auto", borderRadius: "12px", display: "block" }} 
-             />
-          </div>
+          </motion.div>
+
+          {/* Hero right — slide in from right */}
+          <motion.div
+            initial={{ opacity: 0, x: 60 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            style={{ position: "relative", width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}
+          >
+            <div style={{ position: "absolute", inset: "-20px", background: "radial-gradient(circle, rgba(10,31,110,0.06) 0%, transparent 70%)", borderRadius: "50%", pointerEvents: "none" }} />
+            <img
+              src="/base.jpeg"
+              alt="iCloudy Interface"
+              style={{ width: "100%", height: "auto", borderRadius: "20px", display: "block", boxShadow: "0 30px 80px rgba(10,31,110,0.18)", border: "1px solid rgba(10,31,110,0.06)" }}
+            />
+          </motion.div>
         </div>
       </section>
 
+      {/* ── SCROLLING TICKER ── */}
+      <div className="ticker-band">
+        <div className="ticker-inner">
+          {[...tickerItems, ...tickerItems].map((item, i) => (
+            <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: "0.75rem" }}>
+              <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "rgba(255,255,255,0.5)", display: "inline-block", flexShrink: 0 }} />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── PRODUCTS ── */}
       <Products />
 
-      {/* Case Study / Features */}
-      <section id="features" className="section-container" style={{ minHeight: "auto", padding: "5rem 1.5rem" }}>
-        <h2 className="heading-xl" style={{ fontSize: "3rem" }}>Why icloudy?</h2>
+      {/* ── WHY ICLOUDY (Features) ── */}
+      <section id="features" className="section-container" style={{ minHeight: "auto", padding: "5rem 1.5rem", background: "#ffffff" }}>
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          style={{ textAlign: "center", marginBottom: "3.5rem" }}
+        >
+          <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "#e82030", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "0.75rem", display: "block" }}>Why Choose Us</span>
+          <h2 className="heading-xl" style={{ fontSize: "clamp(2rem, 5vw, 3rem)", marginBottom: 0 }}>Why iCloudy?</h2>
+        </motion.div>
+
         <div className="grid-4">
           {features.map((f, i) => (
-            <div key={i} style={{ textAlign: "center", padding: "1rem" }}>
-              <div style={{ marginBottom: "1rem", display: "flex", justifyContent: "center" }}>{f.icon}</div>
-              <h4 style={{ fontWeight: 600 }}>{f.title}</h4>
-            </div>
+            <motion.div
+              key={i}
+              custom={i}
+              variants={scaleIn}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(10,31,110,0.12)" }}
+              style={{ textAlign: "center", padding: "2.5rem 1.5rem", background: "white", borderRadius: "24px", border: "1px solid rgba(10,31,110,0.07)", boxShadow: "0 4px 20px rgba(10,31,110,0.05)", cursor: "default" }}
+            >
+              <div style={{ width: "64px", height: "64px", borderRadius: "18px", background: "rgba(232,32,48,0.08)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.5rem", color: "#e82030" }}>
+                {f.icon}
+              </div>
+              <h4 style={{ fontWeight: 800, fontSize: "1.1rem", color: "#0a1f6e", marginBottom: "0.5rem" }}>{f.title}</h4>
+              <p style={{ fontSize: "0.9rem", color: "#7a8ab0" }}>{f.desc}</p>
+            </motion.div>
           ))}
         </div>
       </section>
 
+      {/* ── WHAT IS ICLOUDY (Dark Navy Section) ── */}
       <WhatIsICloudy />
 
-      {/* Pricing Section */}
-      <section id="pricing" className="section-container" style={{ background: "#f9f9f9" }}>
-        <h2 className="heading-xl" style={{ fontSize: "3rem" }}>Simple Pricing</h2>
-        <div className="grid-3">
+      {/* ── PRICING ── */}
+      <section id="pricing" className="section-container" style={{ background: "#f5f7fc" }}>
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          style={{ textAlign: "center", marginBottom: "4rem" }}
+        >
+          <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "#e82030", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "0.75rem", display: "block" }}>Transparent Pricing</span>
+          <h2 className="heading-xl" style={{ fontSize: "clamp(2rem, 5vw, 3rem)", marginBottom: 0 }}>Simple, Fair Pricing</h2>
+        </motion.div>
+
+        <div className="grid-3" style={{ alignItems: "center" }}>
           {pricing.map((p, i) => (
-            <div key={i} className="glass-card pricing-tier" style={p.popular ? { borderColor: "var(--foreground)", background: "rgba(255,255,255,0.05)" } : {}}>
-              <div>
+            <motion.div
+              key={i}
+              custom={i}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              whileHover={!p.popular ? { y: -6 } : {}}
+              className="pricing-tier"
+              style={{
+                background: p.popular ? "linear-gradient(135deg, #071550 0%, #0a1f6e 100%)" : "white",
+                color: p.popular ? "white" : "#0a1f6e",
+                borderRadius: "28px",
+                padding: "2.5rem 2rem",
+                border: p.popular ? "1px solid rgba(232,32,48,0.3)" : "1px solid rgba(10,31,110,0.07)",
+                boxShadow: p.popular ? "0 40px 80px rgba(10,31,110,0.25)" : "0 4px 24px rgba(10,31,110,0.05)",
+                transform: p.popular ? "scale(1.06)" : "scale(1)",
+                transition: "transform 0.3s ease",
+              }}
+            >
+              <div style={{ marginBottom: "2rem" }}>
                 {p.popular && <span className="badge-pro">MOST POPULAR</span>}
-                <h3 style={{ fontSize: "1.5rem", fontWeight: 700 }}>{p.plan}</h3>
-                <div style={{ fontSize: "2.5rem", fontWeight: 800, margin: "1.5rem 0" }}>{p.price}</div>
-                <ul style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginBottom: "2rem" }}>
+                <h3 style={{ fontSize: "1.5rem", fontWeight: 800, marginBottom: "0.25rem" }}>{p.plan}</h3>
+                <p style={{ fontSize: "0.9rem", opacity: 0.6, marginBottom: "1.5rem" }}>{p.desc}</p>
+                <div style={{ fontSize: "3rem", fontWeight: 900, letterSpacing: "-0.04em", lineHeight: 1, marginBottom: "2rem", color: p.popular ? "#ffffff" : "#0a1f6e" }}>
+                  {p.price}
+                  {p.price !== "Custom" && <span style={{ fontSize: "1rem", fontWeight: 500, opacity: 0.6 }}>/mo</span>}
+                </div>
+                <ul style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                   {p.features.map((f, j) => (
-                    <li key={j} style={{ opacity: 0.6, fontSize: "0.9rem" }}>• {f}</li>
+                    <li key={j} style={{ fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "0.6rem", opacity: 0.85 }}>
+                      <span style={{ width: "18px", height: "18px", borderRadius: "50%", background: p.popular ? "rgba(232,32,48,0.25)" : "rgba(10,31,110,0.08)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: "0.7rem", color: p.popular ? "#e82030" : "#0a1f6e", flexShrink: 0 }}>✓</span>
+                      {f}
+                    </li>
                   ))}
                 </ul>
               </div>
-              <button className="capsule-button" style={{ width: "100%", background: p.popular ? "#1e0050" : "var(--foreground)" }}>Choose {p.plan}</button>
-            </div>
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="capsule-button"
+                style={{ width: "100%", padding: "0.9rem", marginTop: "1.5rem", background: p.popular ? "#e82030" : "linear-gradient(135deg, #0a1f6e, #112580)", boxShadow: p.popular ? "0 8px 20px rgba(232,32,48,0.4)" : "0 8px 20px rgba(10,31,110,0.25)" }}
+              >
+                Choose {p.plan}
+              </motion.button>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Blog Section */}
-      <section id="blog" className="section-container" style={{ background: "#f9f9f9" }}>
-        <h2 className="heading-xl" style={{ fontSize: "3rem" }}>Latest From Blog</h2>
+      {/* ── BLOG ── */}
+      <section id="blog" className="section-container" style={{ background: "#ffffff", minHeight: "auto", padding: "5rem 1.5rem" }}>
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          style={{ textAlign: "center", marginBottom: "3.5rem" }}
+        >
+          <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "#e82030", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "0.75rem", display: "block" }}>Insights</span>
+          <h2 className="heading-xl" style={{ fontSize: "clamp(2rem, 5vw, 3rem)", marginBottom: 0 }}>Latest From Blog</h2>
+        </motion.div>
+
         <div className="grid-3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="glass-card" style={{ padding: "0", overflow: "hidden" }}>
-              <div style={{ height: "180px", background: "rgba(255,255,255,0.05)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Cloud size={48} opacity={0.2} />
+          {[
+            { tag: "Product", title: "Scaling iCloudy to 1M+ Concurrent Nodes", excerpt: "How we re-engineered our global CDN to support the next generation of cloud messaging at scale.", date: "April 5, 2024" },
+            { tag: "Strategy", title: "How Bulk SMS Outperforms Email in 2024", excerpt: "A deep dive into open rates, click-through rates, and conversion across modern messaging channels.", date: "April 8, 2024" },
+            { tag: "Guide", title: "Building a B2B Lead Qualification Bot", excerpt: "Step-by-step — how to configure iCloudy's NLU engine to qualify inbound leads automatically.", date: "April 10, 2024" },
+          ].map((post, i) => (
+            <motion.div
+              key={i}
+              custom={i}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              whileHover={{ y: -8, boxShadow: "0 20px 50px rgba(10,31,110,0.12)" }}
+              style={{ background: "white", borderRadius: "24px", border: "1px solid rgba(10,31,110,0.07)", boxShadow: "0 4px 24px rgba(10,31,110,0.05)", overflow: "hidden", cursor: "default" }}
+            >
+              <div style={{ height: "180px", background: "linear-gradient(135deg, #f0f3ff 0%, #e8eeff 100%)", display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
+                <div style={{ width: "60px", height: "60px", borderRadius: "50%", background: "rgba(10,31,110,0.06)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.8rem" }}>☁️</div>
+                <span style={{ position: "absolute", top: "1rem", left: "1rem", background: "#e82030", color: "white", fontSize: "0.7rem", fontWeight: 700, padding: "0.25rem 0.7rem", borderRadius: "9999px", textTransform: "uppercase", letterSpacing: "0.05em" }}>{post.tag}</span>
               </div>
-              <div style={{ padding: "1.5rem" }}>
-                <span style={{ fontSize: "0.75rem", fontWeight: 700, opacity: 0.5 }}>APRIL {i + 4}, 2024</span>
-                <h3 style={{ fontSize: "1.2rem", fontWeight: 700, margin: "0.5rem 0" }}>Scaling icloudy to 1M+ concurrent nodes</h3>
-                <p style={{ fontSize: "0.9rem", opacity: 0.6, marginBottom: "1rem" }}>How we re-engineered our global CDN to support the next generation of cloud messaging.</p>
-                <Link href="#" style={{ fontSize: "0.9rem", fontWeight: 700, textDecoration: "underline" }}>Read More</Link>
+              <div style={{ padding: "1.75rem" }}>
+                <span style={{ fontSize: "0.78rem", color: "#8899cc", fontWeight: 600 }}>{post.date}</span>
+                <h3 style={{ fontSize: "1.15rem", fontWeight: 800, margin: "0.6rem 0 0.75rem", color: "#0a1f6e", lineHeight: 1.4 }}>{post.title}</h3>
+                <p style={{ fontSize: "0.9rem", color: "#7a8ab0", lineHeight: 1.7, marginBottom: "1.25rem" }}>{post.excerpt}</p>
+                <Link href="#" style={{ fontSize: "0.9rem", fontWeight: 700, color: "#e82030", textDecoration: "none" }}>Read More →</Link>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact-us" className="section-container">
-        <div className="glass-card" style={{ width: "100%", maxWidth: "800px", textAlign: "center" }}>
-          <h2 style={{ fontSize: "2.5rem", fontWeight: 800, marginBottom: "1rem" }}>Ready to Scale?</h2>
-          <p className="text-muted" style={{ margin: "0 auto 2rem" }}>Join thousands of developers building the future of messaging and cloud infrastructure on icloudy.</p>
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
-            <button className="capsule-button">Contact Sales</button>
-            <button className="capsule-button" style={{ background: "transparent", color: "var(--foreground)", border: "1px solid var(--nav-border)" }}>Join Community</button>
-          </div>
-        </div>
+      {/* ── CONTACT CTA ── */}
+      <section id="contact-us" style={{ background: "linear-gradient(135deg, #071550 0%, #0a1f6e 100%)", padding: "6rem 1.5rem", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", top: "-100px", right: "-100px", width: "400px", height: "400px", borderRadius: "50%", background: "radial-gradient(circle, rgba(232,32,48,0.1) 0%, transparent 70%)", pointerEvents: "none" }} />
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          style={{ maxWidth: "700px", textAlign: "center", position: "relative", zIndex: 1 }}
+        >
+          <motion.span
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            style={{ fontSize: "0.8rem", fontWeight: 700, color: "#e82030", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "1rem", display: "block" }}
+          >
+            Get Started Today
+          </motion.span>
+          <h2 style={{ fontSize: "clamp(2.2rem, 6vw, 3.5rem)", fontWeight: 900, color: "white", marginBottom: "1.25rem", letterSpacing: "-0.04em", lineHeight: 1.15 }}>
+            Ready to Scale Your<br />
+            <span style={{ color: "#e82030" }}>Cloud Messaging?</span>
+          </h2>
+          <p style={{ fontSize: "1.1rem", color: "rgba(255,255,255,0.65)", marginBottom: "2.5rem", lineHeight: 1.75 }}>
+            Join thousands of developers building the future of messaging and cloud infrastructure on iCloudy.
+          </p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}
+          >
+            <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="capsule-button" style={{ padding: "0.9rem 2.25rem", fontSize: "1rem", fontWeight: 700 }}>
+              Contact Sales →
+            </motion.button>
+            <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} style={{ background: "rgba(255,255,255,0.08)", color: "white", border: "1.5px solid rgba(255,255,255,0.15)", padding: "0.9rem 2.25rem", borderRadius: "9999px", fontWeight: 600, cursor: "pointer", fontSize: "1rem" }}>
+              Join Community
+            </motion.button>
+          </motion.div>
+        </motion.div>
       </section>
 
+      {/* ── INDUSTRY TABS ── */}
       <IndustryTabs />
 
       <Footer />
