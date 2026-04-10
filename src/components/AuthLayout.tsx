@@ -17,8 +17,8 @@ export default function AuthLayout({ children, title, subtitle }: AuthLayoutProp
       <div className="hero-pattern" style={{ opacity: 0.6 }}></div>
       
       {/* Animated Shapes for Premium Feel */}
-      <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] bg-[#1e0050] opacity-[0.03] blur-[100px] rounded-full"></div>
-      <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-[#3b0099] opacity-[0.03] blur-[100px] rounded-full"></div>
+      <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] bg-[var(--arctic)] opacity-[0.03] blur-[100px] rounded-full"></div>
+      <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-[var(--pink)] opacity-[0.03] blur-[100px] rounded-full"></div>
 
       <div className="flex-center flex-col" style={{ position: 'relative', zIndex: 10, width: '100%' }}>
         <Link href="/" className="mb-8" style={{ display: 'block' }}>
@@ -28,10 +28,10 @@ export default function AuthLayout({ children, title, subtitle }: AuthLayoutProp
             transition={{ duration: 0.5 }}
             className="flex items-center gap-2"
            >
-              <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-[var(--gradient-slate)] flex items-center justify-center shadow-lg" style={{ background: "var(--gradient-slate)" }}>
                 <span className="text-white font-bold text-2xl">C</span>
               </div>
-              <span className="text-2xl font-bold" style={{ letterSpacing: '-0.02em', color: '#111' }}>iCloudy</span>
+              <span className="text-2xl font-bold" style={{ letterSpacing: '-0.02em', color: 'var(--slate)' }}>iCloudy</span>
            </motion.div>
         </Link>
 

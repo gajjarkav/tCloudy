@@ -2,13 +2,13 @@
 import React, { useState, useEffect } from "react";
 
 const phrases = [
-  "Help to Reduce Marketing tool cost",
-  "Have 2-way Conversations",
-  "Text Thousands of People at Once",
-  "Stand-out from competition",
-  "Improve your brand awareness",
-  "Align with target audience",
-  "Improve efficiency and save",
+  "Reduced Costs",
+  "2-way Chat",
+  "Global Scale",
+  "Beat Competition",
+  "Brand Power",
+  "ROI Driven",
+  "Smart Growth",
 ];
 
 export default function Typewriter() {
@@ -49,9 +49,19 @@ export default function Typewriter() {
   }, [displayText, isDeleting, index, speed]);
 
   return (
-    <span style={{ color: "#1e0050", fontWeight: 700, display: "inline-block", position: "relative" }}>
+    <span style={{ 
+      display: "block", 
+      minHeight: "1.25em", 
+      marginTop: "0.25rem",
+      backgroundImage: "var(--gradient-text)",
+      backgroundClip: "text",
+      WebkitBackgroundClip: "text",
+      WebkitTextFillColor: "transparent",
+      fontWeight: 800, 
+      position: "relative" 
+    }}>
       {displayText}
-      <span className="typewriter-cursor" />
+      <span className="typewriter-cursor" style={{ background: "var(--brand-red)" }} />
     </span>
   );
 }
